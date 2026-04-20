@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialCloud Nexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <!-- Login / Sign-up Container -->
+    <div id="auth-container" class="glass-panel">
+        <h1 class="gradient-text">SocialCloud Nexus</h1>
+        <p class="subtitle">Secure Analytics Portal</p>
+        
+        <div class="tabs">
+            <button id="tab-login" class="active">Login</button>
+            <button id="tab-signup">Sign Up</button>
+        </div>
+
+        <form id="auth-form">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email Address (Sign up only)" style="display: none;">
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" class="primary-btn" id="auth-submit">Access Dashboard</button>
+            <p id="auth-error" class="error-text"></p>
+        </form>
+    </div>
+
+    <!-- Dashboard Container (Hidden by Default) -->
+    <div id="dashboard-container" class="dashboard-layout" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel" style="overflow-y:auto;">
+            <h2 class="gradient-text">Cloud Nexus</h2>
+            <div class="user-profile">
+                <div class="avatar">👤</div>
+                <h3 id="display-user">Guest</h3>
+                <p>Enterprise Member</p>
+            </div>
+            
+            <div style="margin-bottom: 20px; text-align: left;">
+                <label style="font-size: 0.8rem; color:var(--text-muted);">Active Dataset Pipeline:</label>
+                <select id="dataset-selector" style="width: 100%; padding: 10px; border-radius: 5px; background: rgba(0,0,0,0.5); color:white; border: 1px solid var(--glass-border); font-family: 'Inter';">
+                    <option value="social">📱 Social Media Tracker</option>
+                    <option value="ecommerce">🛒 E-Commerce Purchase</option>
+                    <option value="fitness">🏃 Health & Fitness</option>
+                </select>
+            </div>
+
+            <nav id="sidebar-nav">
+                <button class="nav-btn active" data-target="view-dashboard">📊 Metrics Dashboard</button>
+                <button class="nav-btn" data-target="view-data">🔎 Data Explorer</button>
+                <button class="nav-btn" data-target="view-aws">☁️ Cloud Integration</button>
+                <button class="nav-btn" data-target="view-nlp">🧠 Advanced NLP</button>
+                <button class="nav-btn" data-target="view-profile">⚙️ Profile & Logs</button>
+                <button class="nav-btn" data-target="view-admin" id="nav-admin" style="display:none; color:var(--primary);">👑 Admin Console</button>
+                <button class="nav-btn" style="margin-top:20px;" id="logout-btn">🚪 Logout</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- VIEW: DASHBOARD (Default) -->
+            <div id="view-dashboard" class="content-view active-view">
+                <header style="display: flex; justify-content: space-between; align-items:flex-end;">
+                    <div>
+                        <h1 id="dashboard-title">Social Media Engagement</h1>
+                        <p>Real-time analytics powered by AWS and Scikit-Learn.</p>
+                    </div>
+                    <button class="primary-btn" id="dl-pdf-btn">📄 Executive PDF Report</button>
+                </header>
+
+                <section class="kpi-grid">
+                    <div class="kpi-card glass-panel">
+                        <h3>Total Records</h3>
+                        <h2 id="kpi-users">--</h2>
+                    </div>
+                    <div class="kpi-card glass-panel" id="kpi-node-0">
+                        <h3 id="kpi-label-0">--</h3>
+                        <h2 id="kpi-val-0">--</h2>
+                    </div>
+                    <div class="kpi-card glass-panel" id="kpi-node-1">
+                        <h3 id="kpi-label-1">--</h3>
+                        <h2 id="kpi-val-1">--</h2>
+                    </div>
+                    <div class="kpi-card glass-panel" id="kpi-node-2">
+                        <h3 id="kpi-label-2">--</h3>
+                        <h2 id="kpi-val-2">--</h2>
+                    </div>
+                </section>
+
+                <section class="charts-grid">
+                    <div class="chart-col glass-panel">
+                        <h3>Category Distribution</h3>
+                        <div class="canvas-container">
+                            <canvas id="appChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-col glass-panel" style="flex:2;">
+                        <h3 id="scatter-title">Metric Correlation (Scatter)</h3>
+                        <div class="canvas-container">
+                            <canvas id="scatterChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ml-grid glass-panel mt-4">
+                    <div class="ml-header">
+                        <h2>🤖 Artificial Intelligence Simulator</h2>
+                        <p>Dynamically trains an Advanced Random Forest against active features.</p>
+                    </div>
+                    <div class="ml-content">
+                        <div class="ml-sliders" id="dynamic-sliders">
+                            <!-- Sliders Injected Dynamically by app.js -->
+                        </div>
+                        <div class="ml-result">
+                            <h3 id="prediction-target">Predicted Usage</h3>
+                            <div class="prediction-value" id="prediction-result">-- value</div>
+                            <p class="caption">AWS Storage Analytics Pipeline</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW: DATA EXPLORER -->
+            <div id="view-data" class="content-view" style="display: none;">
+                <header>
+                    <h1>🔎 Data Explorer</h1>
+                    <p>Live view into the active tabular dataset backend.</p>
+                </header>
+                <div class="glass-panel p-20 mt-4">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <input type="text" id="data-search" placeholder="Search Data..." style="width: 300px; padding: 10px; border-radius: 4px; border: 1px solid var(--glass-border); background:rgba(0,0,0,0.5); color:white;">
+                        <button class="primary-btn" id="export-csv-btn">⬇️ Export CSV</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead id="data-table-head">
+                                <tr><th>Loading...</th></tr>
+                            </thead>
+                            <tbody id="data-table-body">
+                                <tr><td style="text-align: center;">Loading data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: AWS SYNC -->
+            <div id="view-aws" class="content-view" style="display: none;">
+                <header>
+                    <h1>☁️ AWS Data Center</h1>
+                    <p>Manage Cloud Configuration & Local CSV Importer</p>
+                </header>
+                <div class="glass-panel p-20 mt-4 aws-container">
+                    <div class="aws-status">
+                        <div class="status-indicator online"></div>
+                        <h3>S3 Connection Active</h3>
+                    </div>
+                    <p>Current Architecture: <code>arn:aws:s3:::kaggle-multi-telemetry</code></p>
+                    <hr class="divider">
+                    <h3>Upload Custom CSV Dataset</h3>
+                    <p>Bypass regular sync processes and stream a custom CSV dataset straight into the AWS pipeline to train the AI instantly via AWS S3 Presigned-URLs.</p>
+                    <div style="margin-top:15px; border: 2px dashed rgba(255,255,255,0.2); padding: 20px; text-align: center; border-radius: 12px;">
+                        <input type="file" id="aws-file-input" accept=".csv" style="display:none;">
+                        <label for="aws-file-input" class="primary-btn" style="cursor: pointer;">📁 Select .CSV File</label>
+                        <p id="aws-upload-msg" style="margin-top: 15px; color: var(--secondary); display:none;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: NLP STRATEGY HUB -->
+            <div id="view-nlp" class="content-view" style="display: none;">
+                <header>
+                    <h1>🧠 AI Marketing Strategist</h1>
+                    <p>Algorithmically computes Lexical & Sentiment data to craft custom Marketing Strategies.</p>
+                </header>
+                <div class="glass-panel p-20 mt-4">
+                    <h3>Strategic Positioning Context</h3>
+                    
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px; margin-top:15px;">
+                        <input type="text" id="nlp-niche" placeholder="Target Niche (e.g., Tech, Fitness, B2B)" style="flex:1; padding: 10px; border-radius: 4px; border: 1px solid var(--glass-border); background:rgba(0,0,0,0.5); color:white;">
+                        <input type="text" id="nlp-product" placeholder="Product/Service Name" style="flex:1; padding: 10px; border-radius: 4px; border: 1px solid var(--glass-border); background:rgba(0,0,0,0.5); color:white;">
+                    </div>
+
+                    <textarea id="nlp-input" placeholder="Paste your pitch, product description, or social caption here..." rows="5" style="width:100%; padding:15px; background:rgba(0,0,0,0.3); color:white; border:1px solid var(--glass-border); border-radius:8px; margin-bottom:15px; outline:none; font-family:'Inter', sans-serif; resize:vertical;"></textarea>
+                    <button class="primary-btn" id="run-nlp-btn" style="width: 100%; font-size: 1.1rem; padding: 15px;">🧠 Generate NLP Strategy</button>
+                    
+                    <div id="nlp-result" style="display:none; margin-top: 30px;">
+                        <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">Computed ML Strategy</h3>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div style="padding: 15px; background: rgba(30, 144, 255, 0.1); border-left: 4px solid #1e90ff; display: flex; align-items: flex-start; gap: 15px;">
+                                <div style="font-size: 2rem;">📱</div>
+                                <div><strong style="color: #1e90ff;">Platform Matrix:</strong> <span id="nlp-plat" style="color: #d1d8e0">...</span></div>
+                            </div>
+                            <div style="padding: 15px; background: rgba(255, 165, 2, 0.1); border-left: 4px solid #ffa502; display: flex; align-items: flex-start; gap: 15px;">
+                                <div style="font-size: 2rem;">🎯</div>
+                                <div><strong style="color: #ffa502;">Narrative Angle:</strong> <span id="nlp-angle" style="color: #d1d8e0">...</span></div>
+                            </div>
+                            <div style="padding: 15px; background: rgba(46, 213, 115, 0.1); border-left: 4px solid #2ed573; display: flex; align-items: flex-start; gap: 15px;">
+                                <div style="font-size: 2rem;">🎬</div>
+                                <div><strong style="color: #2ed573;">Content Format:</strong> <span id="nlp-format" style="color: #d1d8e0">...</span></div>
+                            </div>
+                            <div style="padding: 15px; background: rgba(162, 155, 254, 0.1); border-left: 4px solid #a29bfe; display: flex; align-items: flex-start; gap: 15px;">
+                                <div style="font-size: 2rem;">#️⃣</div>
+                                <div><strong style="color: #a29bfe;">SEO & Hashtags:</strong> <span id="nlp-hashtags" style="color: #d1d8e0">...</span></div>
+                            </div>
+                            <div style="padding: 15px; background: rgba(253, 121, 168, 0.1); border-left: 4px solid #fd79a8; display: flex; align-items: flex-start; gap: 15px;">
+                                <div style="font-size: 2rem;">✍️</div>
+                                <div><strong style="color: #fd79a8;">Copywriting Audit:</strong> <span id="nlp-copywriting" style="color: #d1d8e0">...</span></div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px; text-align:right; font-size:0.8rem; color:var(--text-muted);">
+                            NLP Metadata: Polarity (<span id="nlp-score"></span>) | Subjectivity (<span id="nlp-sub-score"></span>) | Readability Score: (<span id="nlp-read-score"></span>)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PROFILE & LOGS -->
+            <div id="view-profile" class="content-view" style="display: none;">
+                <header>
+                    <h1>⚙️ Security & Audit Logs</h1>
+                    <p>Your session telemetry and profile configuration.</p>
+                </header>
+                <div class="glass-panel p-20 mt-4">
+                    <h3>Recent Activity Logs</h3>
+                    <p class="subtitle">Powered by robust SQLite localized tracking.</p>
+                    <ul class="log-list" id="activity-logs">
+                        <li>Loading logs...</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- VIEW: ADMIN CONSOLE -->
+            <div id="view-admin" class="content-view" style="display: none;">
+                <header>
+                    <h1 style="color: #ff4757;">👑 Global Admin Console</h1>
+                    <p>System-wide RBAC management and complete global audit tracking.</p>
+                </header>
+                <div class="charts-grid mt-4">
+                    <div class="chart-col glass-panel">
+                        <h3>Registered Identities</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>User</th><th>Role</th><th>Joined</th></tr>
+                                </thead>
+                                <tbody id="admin-users-list">
+                                    <tr><td colspan="3">Fetching global entities...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="chart-col glass-panel" style="flex:1.5;">
+                        <h3>Enterprise Master Log</h3>
+                        <ul class="log-list" id="admin-activity-logs" style="max-height: 400px; overflow-y:auto;">
+                            <li>Fetching logs...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js?v=nlp"></script>
+</body>
+</html>

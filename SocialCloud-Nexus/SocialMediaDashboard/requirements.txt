@@ -1,0 +1,14 @@
+flask
+flask-cors
+pandas
+matplotlib
+seaborn
+scikit-learn
+plotly
+boto3
+textblob
+fpdf
+pymysql
+psycopg2-binary
+PyJWT
+watchtower
